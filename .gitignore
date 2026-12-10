@@ -1,0 +1,28 @@
+﻿# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build files
+dist/
+**/dist/
+
+# Logs
+*.log
+
+# Private keys
+*.pem
+*.key
+*.p12
+*.crt
+
+# Local databases
+*.db
+*.sqlite
+
+# Uploaded files
+uploads/
