@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "../api";
 
 function Users() {
 
@@ -13,7 +14,7 @@ function Users() {
 
   // GET - Fetch users
   useEffect(() => {
-    axios.get("http://localhost:3000/api/users")
+    axios.get(`${API_URL}/api/users`)
       .then((response) => {
         setUsers(response.data);
       })
@@ -33,7 +34,7 @@ function Users() {
 
   // POST - Add user
   const addUser = () => {
-    axios.post("http://localhost:3000/api/users", {
+    axios.post(`${API_URL}/api/users`, {
       name,
       email,
       role
@@ -49,7 +50,7 @@ function Users() {
 
   // DELETE - Delete user
   const deleteUser = (id) => {
-    axios.delete(`http://localhost:3000/api/users/${id}`)
+    axios.delete(`${API_URL}/api/users/${id}`)
       .then(() => {
         setUsers(
           users.filter((user) => (user._id || user.id) !== id)
@@ -71,7 +72,7 @@ function Users() {
 
   // PUT - Update user
   const updateUser = () => {
-    axios.put(`http://localhost:3000/api/users/${editId}`, {
+    axios.put(`${API_URL}/api/users/${editId}`, {
       name,
       email,
       role
